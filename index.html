@@ -30,7 +30,7 @@ main{padding:16px 20px 40px;display:grid;gap:16px;grid-template-columns:minmax(0
 table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid var(--bd);padding:0;text-align:left}
 th{background:#E2EEE6;font-size:14px;padding:8px 6px;text-align:center;line-height:1.25}
 td input[type=text]{display:block;width:100%;min-height:46px;border:0;background:transparent;padding:6px 9px;font-size:16px;border-radius:0}
-.n input[type=text]{text-align:right}.c{text-align:center}.cd input[type=text]{text-align:center;font-weight:700}.dy input[type=text]{font-weight:700}
+.n input[type=text]{text-align:right}.c{text-align:center}td.f input[type=text]{text-align:center}.cd input[type=text]{text-align:center;font-weight:700}.dy input[type=text]{font-weight:700}
 td label{display:grid;place-items:center;min-height:46px;cursor:pointer}td input[type=checkbox]{width:24px;height:24px;accent-color:var(--g);margin:0}
 .bad{background:#FBE9E7!important;box-shadow:inset 0 0 0 2px var(--r)}
 .del{border:0;background:transparent;width:44px;min-height:46px;font-size:22px;color:var(--r)}tr.nw .del{visibility:hidden}
@@ -70,7 +70,7 @@ footer{text-align:center;font-size:13px;color:var(--mu);padding-bottom:22px}
    week_{thứ hai}: ngày làm của tuần          draft_{thứ hai}_{khu vực}: bản quản đốc đang soạn (các app khác KHÔNG đọc)
    plan_{thứ hai}_{khu vực}: bản đã gửi (ver = lần gửi) + ack = xác nhận của tổ trưởng   hist_{thứ hai}_{khu vực}_{lần}: lịch sử từng lần gửi
    acc_{ID}: tài khoản của app này            prod_main: tên, tốc độ, tuỳ chọn đã nhớ theo mã hàng */
-const VERSION = "25/12/2026 14:30", XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", FB_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
+const VERSION = "25/12/2026 15:10", XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", FB_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
 const COLLECTION = "kachiboshikehoach", firebaseConfig = {
   apiKey: "AIzaSyDopqC4PRNCnO2GzKUAUCn21maUjhjK2M8",
   authDomain: "meeting-notes-hub.firebaseapp.com",
@@ -100,7 +100,7 @@ const JA = {"Quản kho":"倉庫管理者","Kế hoạch đầu tiên: {n} mã h
 "Kiểm tra trước khi nhập":"取込前の確認","Sheet {s}":"シート {s}","{n} sản phẩm, {d} ngày, tuần {w}":"{n}製品、{d}日、{w}週","Bỏ qua {n} dòng đang ẩn trong Excel.":"Excelの非表示行 {n}行を除外。","Sẽ thay kế hoạch đang có của khu vực này.":"この班の既存の計画を置き換えます。","Không thấy ngày trong tiêu đề, dùng tuần đang mở.":"見出しに日付がないため、表示中の週を使用します。","Bỏ qua sheet này":"このシートを無視","Nhập kế hoạch":"取込","Đã nhập {n} khu vực.":"{n}班を取り込みました。","Hai sheet đang chọn cùng một khu vực và tuần.":"2つのシートが同じ班と週です。","Đã gửi, chờ tổ trưởng xác nhận":"送信済み・班長の確認待ち","Đã gửi lại, chờ xác nhận lại":"再送信済み・再確認待ち","{n} đã xác nhận {t}":"{n} 確認済み {t}","Tình trạng xác nhận trong tuần":"今週の確認状況","Gửi lúc {t}":"送信 {t}","Chưa có khu vực nào có kế hoạch trong tuần này.":"この週の計画はまだありません。",
 "App Cuốn biên":"縁かがりアプリ","App PVC":"PVCアプリ","App Cao su":"ゴムアプリ","Có kế hoạch mới":"新しい計画があります","Kế hoạch đã thay đổi":"計画が変更されました","Kế hoạch tuần":"週間計画","Tổ trưởng xác nhận":"確認する班長","Mã PIN":"PIN","Bản mẫu dùng chung mã 1234. Bản thật dùng mã riêng của từng tổ trưởng.":"サンプルでは共通PIN 1234。本番では班長ごとのPINを使用します。","Hãy chọn tên tổ trưởng.":"班長を選択してください。","Hãy nhập mã PIN.":"PINを入力してください。","Sai mã PIN. Kế hoạch chưa được xác nhận.":"PINが違います。計画はまだ確認されていません。","— Chọn tên —":"— 名前を選択 —","Xác nhận đã nhận kế hoạch":"計画の受領を確認","Để sau":"後で","Tổ trưởng {x}":"班長 {x}","{a}: {n} đã xác nhận kế hoạch.":"{a}：{n}が計画を確認しました。",
 "Thêm {p}: {n}":"追加 {p}：{n}","Bỏ {p}":"取消 {p}","{p}: {o} đổi thành {n}":"{p}：{o} → {n}","{p}: đổi yêu cầu hoặc ghi chú":"{p}：条件・備考の変更","Ngày làm: {o} đổi thành {n}":"稼働日：{o} → {n}","{n} ngày":"{n}日","tá":"打","đôi":"双",
-"Phiên bản {v}":"バージョン {v}"};
+"Phiên bản {v}":"バージョン {v}","Trở lại bản đã gửi":"送信済みに戻す","Đã trở lại bản đã gửi.":"送信済みに戻しました。","Dán nhầm? Bấm để lấy lại đúng bản đã gửi.":"貼り間違い？送信済みに戻します。"};
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad = n => String(n).padStart(2,"0"), ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()), pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
 const add = (s,n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd(d); }, mon = s => add(s, -((pd(s).getDay()+6)%7)), today = () => ymd(new Date()), uid = () => Math.random().toString(36).slice(2,9);
@@ -201,7 +201,7 @@ async function pwdSave(){ const pw = $("#p_p").value; if(pw.length<4) return $("
 function rowHtml(r){ const dis = locked()?" disabled":"", x = r || {f:{}};
   const inp = (f,v,l,extra) => '<input type="text" data-f="'+f+'" value="'+esc(v)+'" aria-label="'+T(l)+'" autocomplete="off"'+(extra||"")+dis+'>', bad = k => x["b"+k]!=null ? " bad" : "";
   return '<tr data-id="'+(r?r.id:"")+'" class="'+(r?"":"nw")+'"><td class="cd" data-l="'+T("Mã hàng")+'">'+inp("c",x.c??"","Mã hàng",' list="dc" placeholder="'+(r?"":T("Mã hàng"))+'"')+'</td><td class="nm" data-l="'+T("Tên sản phẩm")+'">'+inp("p",x.p??"","Tên sản phẩm",' list="dp" placeholder="'+(r?"":T("Thêm sản phẩm"))+'"')+'</td><td class="n'+bad("q")+'" data-l="'+T("Số lượng (tá)")+'">'+inp("q",x.bq??fmt(x.q),"Số lượng (tá)",' inputmode="decimal"')+'</td>'
-  +FKa(V.a).map(f => '<td class="f" data-l="'+T(FL[f])+'"><label><input type="checkbox" data-f="f.'+f+'" aria-label="'+T(FL[f])+'"'+(x.f[f]?" checked":"")+dis+'></label></td>').join("")
+  +FKa(V.a).map(f => '<td class="f" data-l="'+T(FL[f])+'">'+inp("f."+f, x.f[f]?"có":"", FL[f])+'</td>').join("")
   +(few(V.a) ? "" : '<td class="n dy'+bad("d")+'" data-l="'+T("Số ngày thực hiện (ngày)")+'">'+inp("d",x.bd??(ok(x.d)?f2(x.d):""),"Số ngày thực hiện (ngày)",' inputmode="decimal"')+'</td>')+'<td class="nt" data-l="'+T("Ghi chú")+'">'+inp("n",x.n??"","Ghi chú")+'</td><td class="x"><button class="del" data-a="del" aria-label="'+T("Xoá dòng")+'"'+dis+'>×</button></td></tr>'; }
 const dow = s => { const i = pd(s).getDay(); return S.lang==="ja" ? "日月火水木金土"[i] : i ? "T"+(i+1) : "CN"; };
 const pick = (e,dis) => '<select data-sp="'+e+'" aria-label="'+T(e?"Làm đến ngày":"Làm từ ngày")+'"'+dis+'>'+[0,1,2,3,4,5,6].map(i => { const d = add(V.w,i); return '<option value="'+i+'"'+(span(V.w)[e]===i?" selected":"")+'>'+dow(d)+' '+(e?dmy(d):dm(d))+'</option>'; }).join("")+'</select>';
@@ -234,7 +234,7 @@ function render(){
   +'<section class="sheet"><div class="tt"><h2>'+T("Kế hoạch sản xuất tổ {a}",{a:T(a.n)})+'</h2><div class="rng"><span>'+T("Từ")+'</span>'+pick(0,dis)+'<span>'+T("đến")+'</span>'+pick(1,dis)+'<span>'+T("({n} ngày)",{n:wdays(V.w)})+'</span></div></div>'
   +'<table'+(few(V.a)?' class="few"':"")+'><thead><tr>'+(few(V.a) ? [["Mã hàng",14],["Tên sản phẩm",34],["Số lượng (tá)",14],["Ghi chú",0],["",4]] : [["Mã hàng",10],["Tên sản phẩm",25],["Số lượng (tá)",10],...FK.map(f => [FL[f],9]),["Số ngày thực hiện (ngày)",10],["Ghi chú",0],["",4]]).map(([h,w]) => '<th'+(w?' style="width:'+w+'%"':"")+'>'+(h?T(h):"")+'</th>').join("")+'</tr></thead><tbody id="tb">'+P.rows.map(rowHtml).join("")+(locked()?"":rowHtml(null))+'</tbody>'
   +(few(V.a) ? '' : '<tfoot><tr><td class="e"></td><td class="e"></td><td class="e"></td><td colspan="3" style="text-align:right">'+T("Tổng số ngày")+'</td><td id="sm" style="text-align:right"></td><td class="e"></td><td class="e"></td></tr></tfoot>')+'</table><div class="msg red" id="ms" role="alert"></div>'+(locked()?"":'<p class="mu" style="margin-top:12px;font-size:15px">'+T("Cách dán từ Excel: bôi đen các dòng trong Excel, Ctrl+C, bấm vào một ô trong bảng này rồi Ctrl+V.")+'</p>')+'</section>'
-  +'<div class="row sp"><div class="row"><b id="st"></b><span class="mu" id="sv"></span></div><button class="b y" data-a="send" id="sd" style="min-width:220px;min-height:54px"></button></div><div id="bd"></div><datalist id="dp"></datalist><datalist id="dc"></datalist>';
+  +'<div class="row sp"><div class="row"><b id="st"></b><span class="mu" id="sv"></span></div><div class="row"><button class="b" data-a="revert" id="rv" style="display:none">'+T("Trở lại bản đã gửi")+'</button><button class="b y" data-a="send" id="sd" style="min-width:220px;min-height:54px"></button></div></div><div id="bd"></div><datalist id="dp"></datalist><datalist id="dc"></datalist>';
   lists(); setSv(SV);
   sums();
 }
@@ -244,13 +244,13 @@ function sums(err){ if(!$("#ar")) return; const P = peek(V.w,V.a) || {rows:[]}, 
   if($("#sm")){ $("#sm").textContent = f2(t); $("#sm").className = over>.005 ? "red" : ""; }
   $("#ms").innerHTML = [err, !LD[V.w] ? T(navigator.onLine && LD[V.w]!==false?"Đang tải…":"Chưa tải được dữ liệu tuần này. Kiểm tra mạng.") : past() ? T("Tuần đã qua, chỉ xem.") : !canEdit() && T("Tài khoản này chỉ được xem."), over>.005&&T("Vượt {n} ngày so với {d} ngày làm việc.",{n:f2(over),d}), miss&&T("{n} dòng chưa có số ngày thực hiện.",{n:miss})].filter(Boolean).map(esc).join("<br>");
   $("#st").innerHTML = '<span class="tag '+(s||"new")+'" style="font-size:16px">'+esc(stTxt(V.w,V.a))+'</span>';
-  $("#sd").textContent = T(P.pub ? "Gửi lại thay đổi" : "Gửi kế hoạch"); $("#sd").disabled = V.busy || locked() || !s || s==="ok" || s==="wait"; if(V.busy) $("#sd").textContent = T("Đang gửi…"); $("#bd").innerHTML = board(); }
+  $("#sd").textContent = T(P.pub ? "Gửi lại thay đổi" : "Gửi kế hoạch"); $("#sd").disabled = V.busy || locked() || !s || s==="ok" || s==="wait"; if(V.busy) $("#sd").textContent = T("Đang gửi…"); if($("#rv")) $("#rv").style.display = (!locked() && s==="ch") ? "" : "none"; $("#bd").innerHTML = board(); }
 
 /* ---------- nhập trong bảng ---------- */
 function edit(el){ const tr = el.closest("tr"), P = plan(V.w,V.a), f = el.dataset.f; let r = P.rows.find(x => x.id===tr.dataset.id);
   if(!r){ if(el.type!=="checkbox" && !el.value.trim()) return; r = {id:uid(), p:"", c:"", q:null, d:null, r:null, f:{}, n:""}; P.rows.push(r); tr.dataset.id = r.id; tr.className = ""; tr.querySelectorAll("[placeholder]").forEach(x => x.placeholder = ""); $("#tb").insertAdjacentHTML("beforeend", rowHtml(null)); }
   el.parentNode.classList.remove("bad");
-  if(f.startsWith("f.")){ if(el.checked) r.f[f.slice(2)] = 1; else delete r.f[f.slice(2)]; }
+  if(f.startsWith("f.")){ if(yes(el.value)) r.f[f.slice(2)] = 1; else delete r.f[f.slice(2)]; }
   else if(f==="q"||f==="d"){ const n = (f==="d"?dnum:num)(el.value), bad = n!==null && !(n>0); r[f] = bad ? null : n; if(bad) r["b"+f] = el.value; else delete r["b"+f]; el.parentNode.classList.toggle("bad",bad); if(f==="d") speed(r); else if(ok(r.q) && ok(r.r)){ r.d = Math.round(r.q/r.r*100)/100; delete r.bd; const D = tr.querySelector("[data-f=d]"); D.value = f2(r.d); D.parentNode.classList.remove("bad"); } }
   else r[f] = el.value.trim().replace(/\s+/g," ");
   return r; }
@@ -258,7 +258,7 @@ function fill(r,f,tr){ /* gõ mã hoặc tên quen: tự điền phần còn l�
   const m = f==="c" ? S.prod[r.c] : f==="p" ? (() => { const e = Object.entries(S.prod).find(([c,x]) => x.p.toLowerCase()===r.p.toLowerCase()); return e && Object.assign({c:e[0]},e[1]); })() : null; if(!m) return;
   if(few(V.a)){ if(!r.p) r.p = m.p; if(!r.c && m.c) r.c = m.c; ["p","c"].forEach(k => tr.querySelector("[data-f="+k+"]").value = r[k]); return; }
   const same = Object.keys(m.r).find(k => k.slice(0,2)===V.a.slice(0,2)), fs = m.f[V.a] || Object.values(m.f)[0]; if(!r.p) r.p = m.p; if(!r.c && m.c) r.c = m.c; if(!ok(r.d) && r.bd==null){ r.r = m.r[V.a] ?? m.r[same] ?? null; if(ok(r.q) && ok(r.r)) r.d = Math.round(r.q/r.r*100)/100; } if(!Object.keys(r.f).length && fs) r.f = clone(fs);
-  ["p","c"].forEach(k => tr.querySelector("[data-f="+k+"]").value = r[k]); if(ok(r.d)) tr.querySelector("[data-f=d]").value = f2(r.d); tr.querySelectorAll("[type=checkbox]").forEach(c => c.checked = !!r.f[c.dataset.f.slice(2)]); }
+  ["p","c"].forEach(k => tr.querySelector("[data-f="+k+"]").value = r[k]); if(ok(r.d)) tr.querySelector("[data-f=d]").value = f2(r.d); FK.forEach(f => { const el = tr.querySelector('[data-f="f.'+f+'"]'); if(el) el.value = r.f[f]?"có":""; }); }
 /* ---------- dán từ Excel ---------- */
 function tsv(t){ const R = [[]]; let c = "", q = false; t = t.replace(/\r\n?/g,"\n"); for(let i=0;i<t.length;i++){ const h = t[i]; if(q){ if(h==='"'){ if(t[i+1]==='"'){ c += h; i++; } else q = false; } else c += h; } else if(h==='"' && !c) q = true; else if(h==="\t"){ R[R.length-1].push(c); c = ""; } else if(h==="\n"){ R[R.length-1].push(c); c = ""; R.push([]); } else c += h; } R[R.length-1].push(c); return R.map(r => r.map(x => x.replace(/\s+/g," ").trim())).filter(r => r.some(x => x)); }
 const yes = v => /^(co\b|x$|1$|v$|yes)/.test(norm(v));
@@ -277,7 +277,7 @@ document.addEventListener("paste", e => { const el = e.target, inT = el.closest 
   save(); render(); toast(T("Đã dán {n} dòng.",{n:rows.length})+(bad?" "+T("{n} ô số không đọc được, hãy xem ô màu đỏ.",{n:bad}):""), () => { P.rows = old; save(W,K); render(); }); });
 document.addEventListener("input", e => { if(e.target.dataset.f){ if(edit(e.target)) save(); sums(); } });
 document.addEventListener("change", e => { const el = e.target, f = el.dataset.f;
-  if(f){ const r = edit(el), tr = el.closest("tr"); if(r){ if(f==="p"||f==="c") fill(r,f,tr); if(f==="q" && r.q!=null) el.value = fmt(r.q); if(f==="d" && r.d!=null) el.value = f2(r.d); learn(V.a,r); } save(); sums(); }
+  if(f){ const r = edit(el), tr = el.closest("tr"); if(r){ if(f==="p"||f==="c") fill(r,f,tr); if(f==="q" && r.q!=null) el.value = fmt(r.q); if(f==="d" && r.d!=null) el.value = f2(r.d); if(f.startsWith("f.")) el.value = r.f[f.slice(2)]?"có":""; learn(V.a,r); } save(); sums(); }
   else if(el.dataset.sp){ const e = +el.dataset.sp, v = span(V.w).slice(); v[e] = +el.value; if(v[0]>v[1]) v[1-e] = v[e]; S.span[V.w] = v; saveSpan(V.w); render(); $('[data-sp="'+e+'"]').focus(); }
   else if(el.id==="xf" && el.files[0]) readX(el.files[0]); });
 document.addEventListener("keydown", e => { if(e.key==="Escape") return md(""); const f = e.target.dataset && e.target.dataset.f; if(e.key!=="Enter" || !f || e.target.type==="checkbox") return; e.preventDefault(); const tr = e.target.closest("tr"); e.target.blur(); const nx = tr.nextElementSibling; if(nx) nx.querySelector('[data-f="'+f+'"]').focus(); });
@@ -311,6 +311,7 @@ const A = {
   send:async () => { if(V.busy) return; const P = plan(V.w,V.a), bad = []; if(P.rows.length!==clean(P.rows).length){ P.rows = P.rows.filter(r => clean([r]).length || r.bq!=null || r.bd!=null); render(); } let miss = false; P.rows.forEach(r => { const tr = $('tr[data-id="'+r.id+'"]'); [["p",!r.p],["q",!ok(r.q)]].forEach(([f,x]) => { if(x){ miss = true; tr.querySelector("[data-f="+f+"]").parentNode.classList.add("bad"); } }); if(r.bd!=null){ miss = true; tr.querySelector("[data-f=d]").parentNode.classList.add("bad"); } if(r.c && P.rows.some(o => o!==r && o.c===r.c) && !bad.includes(r.c)) bad.push(r.c); });
     if(miss || bad.length) return sums([miss&&T("Hãy điền đủ tên, mã hàng và số lượng ở các ô màu đỏ."),...bad.map(p => T("Mã hàng {p} bị trùng.",{p}))].filter(Boolean).join(" "));
     if(!navigator.onLine) return sums(T("Cần có mạng để gửi kế hoạch. Bản nháp vẫn được giữ.")); const w = V.w, k = V.a; V.busy = 1; sums(); let er = ""; try{ flush(); await publish(w,k); toast(T("Đã gửi kế hoạch {a}.",{a:T(area(k).n)})); }catch(e){ er = errTxt(e); } V.busy = 0; if(ME) sums(er); },
+  revert:() => { const P = peek(V.w,V.a); if(!P || !P.snap || past() || !canEdit()) return; const W = V.w, K = V.a, old = clone(plan(W,K).rows); plan(W,K).rows = P.snap.map(r => Object.assign({}, r, {id:uid(), f:Object.assign({},r.f)})); calm(); save(); render(); toast(T("Đã trở lại bản đã gửi."), () => { plan(W,K).rows = old; save(W,K); render(); }); },
   imp:() => md('<h2>'+T("Nhập từ Excel")+'</h2><p>'+T("Chọn file kế hoạch đang dùng. App đọc tất cả các sheet, tự nhận khu vực và tuần theo tiêu đề.")+'</p><input type="file" id="xf" accept=".xlsx,.xls" aria-label="Excel"><div id="fe" role="alert"></div><button class="b" data-a="x">'+T("Đóng")+'</button>'),
   isave:() => { const L = F.map((x,i) => ({x, k:$('[data-i="'+i+'"]').value, w:x.w||V.w})).filter(y => y.k); if(!L.length) return md(""); if(new Set(L.map(y => y.w+y.k)).size<L.length){ $("#fe").textContent = T("Hai sheet đang chọn cùng một khu vực và tuần."); return; } L.forEach(({x,k,w}) => { const P = plan(w,k); P.rows = x.rows; P.rows.forEach(r => trimIn(k,r)); if(x.sp && String(x.sp)!==String(span(w))){ S.span[w] = x.sp; saveSpan(w); } P.rows.forEach(r => learn(k,r)); save(w,k); }); flush(); V.auto = 0; V.w = L[0].w; V.a = L[0].k; md(""); render(); openWeek(); toast(T("Đã nhập {n} khu vực.",{n:L.length})); },
   exp:async () => { const L = AREAS.filter(a => (peek(V.w,a.k)||{rows:[]}).rows.length); if(!L.length) return toast(T("Chưa có kế hoạch")); try{ await loadX(); }catch(e){ return toast(T("Không tải được thư viện Excel. Kiểm tra mạng.")); } const wb = XLSX.utils.book_new(); L.forEach(a => XLSX.utils.book_append_sheet(wb,sheetOf(V.w,a.k),a.n)); XLSX.writeFile(wb,"Ke_hoach_san_xuat_"+V.w+".xlsx"); }
